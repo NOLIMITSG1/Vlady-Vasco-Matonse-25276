@@ -1,115 +1,120 @@
-/* Estilos gerais para o corpo da página */
-body {
-    font-family: Arial, sans-serif;
+* {
     margin: 0;
     padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
     background-color: #f4f4f4;
     color: #333;
     line-height: 1.6;
 }
 
-/* Estilos para o cabeçalho */
-#header {
+.container {
+    display: flex;
+    min-height: 100vh;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+/* ----------------- LADO ESQUERDO (azul) ----------------- */
+.sidebar {
+    width: 35%;
     background-color: #003366;
     color: white;
-    text-align: center;
     padding: 20px;
+}
+
+.photo-container {
+    text-align: center;
+    margin-bottom: 30px;
 }
 
 .profile-photo {
-    width: 150px;
-    height: 150px;
+    width: 160px;
+    height: 160px;
     border-radius: 50%;
-    border: 3px solid white;
+    border: 4px solid white;
+    object-fit: cover;
 }
 
-/* Estilos para a barra lateral (sidebar) */
-#sidebar {
-    float: left;
-    width: 30%;
-    background-color: #003366;
+.sidebar-content h2 {
     color: white;
-    padding: 20px;
-    box-sizing: border-box;
+    margin: 25px 0 12px;
+    border-bottom: 1px solid rgba(255,255,255,0.3);
+    padding-bottom: 8px;
 }
 
-.icon {
-    width: 20px;
-    height: 20px;
+.sidebar-content ul {
+    list-style-type: square;
+    padding-left: 20px;
+}
+
+.sidebar-content .icon {
+    width: 22px;
+    height: 22px;
     vertical-align: middle;
-    margin-right: 10px;
+    margin-right: 12px;
 }
 
-/* Estilos para o conteúdo principal */
-#main-content {
-    float: right;
-    width: 70%;
-    padding: 20px;
-    box-sizing: border-box;
+/* ----------------- LADO DIREITO (branco) ----------------- */
+.main-content {
+    width: 65%;
+    background-color: white;
+    padding: 30px 40px;
 }
 
-/* Estilos para seções */
-h1, h2 {
+.main-header {
+    margin-bottom: 20px;
+}
+
+.main-header h1 {
+    font-size: 2.4em;
     color: #003366;
 }
 
-ul {
-    list-style-type: square;
+.main-header .subtitle {
+    font-size: 1.2em;
+    color: #555;
+    margin-top: 6px;
 }
 
-hr {
-    border: 1px solid #ccc;
-    margin: 20px 0;
+.separator {
+    border: 0;
+    border-top: 2px solid #003366;
+    margin: 20px 0 30px;
 }
 
-/* Estilos para a tabela */
-table {
-    width: 100%;
-    border-collapse: collapse;
-    margin-top: 20px;
+.main-content h2 {
+    color: #003366;
+    margin: 30px 0 15px;
+    font-size: 1.5em;
 }
 
-th, td {
-    border: 1px solid #ddd;
-    padding: 8px;
-    text-align: left;
+.main-content p, .main-content li {
+    margin-bottom: 12px;
 }
 
-th {
-    background-color: #003366;
-    color: white;
-}
-
-/* Estilos para links */
-a {
-    color: #0066cc;
-    text-decoration: none;
-}
-
-a:hover {
-    text-decoration: underline;
-}
-
-/* Estilos para o rodapé */
-#footer {
-    clear: both;
-    background-color: #003366;
-    color: white;
+/* Footer */
+footer {
     text-align: center;
-    padding: 10px;
-    margin-top: 20px;
+    margin-top: 50px;
+    padding-top: 20px;
+    border-top: 1px solid #ddd;
+    color: #666;
+    font-size: 0.95em;
 }
 
-/* Boas práticas: alinhamento de texto em parágrafos */
-p {
-    text-align: justify;
-}
-
-/* Exemplo de formatação de texto: negrito e itálico onde aplicável */
-strong {
-    font-weight: bold;
-}
-
-em {
-    font-style: italic;
+/* Responsividade básica */
+@media (max-width: 768px) {
+    .container {
+        flex-direction: column;
+    }
+    .sidebar, .main-content {
+        width: 100%;
+    }
+    .sidebar {
+        padding-top: 0;
+    }
 }
